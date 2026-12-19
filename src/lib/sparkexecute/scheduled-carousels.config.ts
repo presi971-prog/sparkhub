@@ -17,7 +17,14 @@ export interface ScheduledCarouselEntry {
   media: string[]
 }
 
-export const SCHEDULED_CAROUSELS: ScheduledCarouselEntry[] = [
+// ⚠️ Avant de remettre une entrée ici : l'anti-doublon ne relit que les 100 dernières
+// publications GHL. Une entrée laissée en place est donc republiée tous les 10 à 20 jours.
+export const SCHEDULED_CAROUSELS: ScheduledCarouselEntry[] = []
+
+// Retirés de l'envoi automatique le 19/12/2026 (accord de Thierry). LinkedIn : renvoyés
+// en échec chaque matin (connexion expirée le 17/08). Instagram et Facebook : déjà
+// sortis, mais republiés en boucle. Conservés pour mémoire : rien ne lit cette liste.
+export const RETIRED_CAROUSELS: ScheduledCarouselEntry[] = [
   {
     "id": "p1-instagram",
     "date": "2026-06-17",
@@ -107,14 +114,7 @@ export const SCHEDULED_CAROUSELS: ScheduledCarouselEntry[] = [
       "https://wytvwfgamfaoqmvoqzps.supabase.co/storage/v1/object/public/sparkexecute-visuals/2026-06/edu-carrousels/p7-ig/p7-ig-06.png",
       "https://wytvwfgamfaoqmvoqzps.supabase.co/storage/v1/object/public/sparkexecute-visuals/2026-06/edu-carrousels/p7-ig/p7-ig-07.png"
     ]
-  }
-]
-
-// Retirés de l'envoi automatique le 19/12/2026 (accord de Thierry) : la connexion
-// LinkedIn ayant expiré le 17/08, ils échouaient et étaient renvoyés chaque matin.
-// Sans ce retrait, ils partiraient tous les trois au lendemain de la reconnexion.
-// Conservés ici pour mémoire : rien ne lit cette liste.
-export const RETIRED_CAROUSELS: ScheduledCarouselEntry[] = [
+  },
   {
     "id": "p1-linkedin",
     "date": "2026-06-17",
